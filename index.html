@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Daily Cantonese and English</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Cantonese">
+<meta name="claude:search" content="A 90 day path for learning everyday Hong Kong Cantonese from English. Each day teaches two new words or phrases with sound and Jyutping, reviews older ones and ends with a short quiz. It moves from basics to city life to chatting with locals.">
+<style>
+:root{color-scheme:light;--bg:#eef3ee;--card:#fff;--ink:#17241d;--muted:#5a6b61;--green:#12704a;--red:#c22a1f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101a15;--card:#1b2a22;--ink:#eef4ef;--muted:#a3b5aa;--green:#5fd0a0;--red:#ff7568}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101a15;--card:#1b2a22;--ink:#eef4ef;--muted:#a3b5aa;--green:#5fd0a0;--red:#ff7568}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 -apple-system,"PingFang HK",sans-serif;text-align:center}
+main{max-width:28rem;margin:auto;padding:1rem}
+button{display:block;width:100%;font:inherit;min-height:3.4rem;margin:.75rem 0;border:2px solid var(--green);border-radius:1rem;background:var(--card);color:var(--ink)}
+button.main{background:var(--green);color:var(--bg);font-weight:700}
+.card{min-height:16rem;justify-content:center;display:flex;flex-direction:column;padding:1rem}
+.big{font-size:2.3rem;font-weight:800;line-height:1.3}
+.en{font-size:1.8rem;color:var(--green);font-weight:700}
+.dot{width:4.5rem;height:4.5rem;border-radius:50%;margin:.6rem auto;font-weight:800}
+.dot:disabled{border-color:var(--muted);color:var(--muted);opacity:.5}
+progress{width:100%;accent-color:var(--green)}
+.bad{color:var(--red)}
+.card{background:var(--card);border:4px solid var(--c);border-radius:1.5rem;box-shadow:0 6px 0 var(--c)}
+.big{color:var(--c)}
+button.main{background:var(--c);border-color:var(--c);color:#fff}
+button{border-color:var(--c)}
+.dot{background:var(--c);border-color:var(--c);color:#fff}
+.dot:disabled{background:var(--card)}
+h2{background:#000;color:#fff;border-radius:1rem;padding:.6rem}
+progress{accent-color:var(--c)}
+body{background:linear-gradient(160deg,var(--bg),color-mix(in srgb,var(--c) 18%,var(--bg))) fixed;--c:#c2255c}
+main{padding-bottom:6rem}
+.back{width:auto;min-height:2.8rem;padding:0 1rem;margin:0 0 .5rem}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.5rem;padding:0 .75rem env(safe-area-inset-bottom,0px);background:var(--card)}
+nav button.on{background:#7048e8;border-color:#7048e8;color:#fff}
+.word{text-align:left;padding:.5rem 1rem}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const A=`水|water|seoi2
+飯|rice|faan6
+茶|tea|caa4
+麵包|bread|min6 baau1
+我想飲水。|I want some water.|ngo5 soeng2 jam2 seoi2
+我鍾意飲茶。|I like drinking tea.|ngo5 zung1 ji3 jam2 caa4
+你好|hello|nei5 hou2
+再見|goodbye|zoi3 gin3
+多謝|thank you (for a gift)|do1 ze6
+對唔住|sorry|deoi3 m4 zyu6
+你好嗎？|How are you?|nei5 hou2 maa3
+我好好，多謝。|I am fine, thank you.|ngo5 hou2 hou2, do1 ze6
+媽媽|mum|maa4 maa1
+爸爸|dad|baa4 baa1
+仔|son|zai2
+女|daughter|neoi2
+呢個係我媽媽。|This is my mum.|ni1 go3 hai6 ngo5 maa4 maa1
+我有一個女。|I have a daughter.|ngo5 jau5 jat1 go3 neoi2
+一|one|jat1
+二|two|ji6
+三|three|saam1
+十|ten|sap6
+我要兩個。|I want two.|ngo5 jiu3 loeng5 go3
+三蚊。|Three dollars.|saam1 man1
+錢|money|cin2
+平|cheap|peng4
+貴|expensive|gwai3
+舖頭|shop|pou3 tau2
+幾多錢？|How much is it?|gei2 do1 cin2
+太貴喇。|It is too expensive.|taai3 gwai3 laa3
+今日|today|gam1 jat6
+聽日|tomorrow|ting1 jat6
+尋日|yesterday|cam4 jat6
+而家|now|ji4 gaa1
+而家幾點？|What time is it now?|ji4 gaa1 gei2 dim2
+聽日見。|See you tomorrow.|ting1 jat6 gin3
+屋企|home|uk1 kei2
+車站|station|ce1 zaam6
+醫院|hospital|ji1 jyun2
+廁所|toilet|ci3 so2
+廁所喺邊？|Where is the toilet?|ci3 so2 hai2 bin1
+我返屋企。|I am going home.|ngo5 faan1 uk1 kei2
+熱|hot|jit6
+凍|cold|dung3
+雨|rain|jyu5
+太陽|sun|taai3 joeng4
+今日好熱。|It is very hot today.|gam1 jat6 hou2 jit6
+落緊雨。|It is raining.|lok6 gan2 jyu5
+頭|head|tau4
+手|hand|sau2
+醫生|doctor|ji1 sang1
+藥|medicine|joek6
+我唔舒服。|I do not feel well.|ngo5 m4 syu1 fuk6
+我要睇醫生。|I need to see a doctor.|ngo5 jiu3 tai2 ji1 sang1
+幫|help|bong1
+等|wait|dang2
+慢|slow|maan6
+明白|understand|ming4 baak6
+可唔可以幫我？|Can you help me?|ho2 m4 ho2 ji5 bong1 ngo5
+請講慢啲。|Please speak slowly.|cing2 gong2 maan6 di1
+唔該借借|Excuse me, let me through|m4 goi1 ze3 ze3
+地鐵|MTR, the underground|dei6 tit3
+巴士|bus|baa1 si2
+的士|taxi|dik1 si2
+小巴|minibus|siu2 baa1
+八達通|Octopus card|baat3 daat6 tung1
+我想增值。|I want to top up.|ngo5 soeng2 zang1 zik6
+去中環點搭車？|How do I get to Central?|heoi3 zung1 waan4 dim2 daap3 ce1
+邊個出口？|Which exit?|bin1 go3 ceot1 hau2
+喺呢度轉車。|Change trains here.|hai2 ni1 dou6 zyun3 ce1
+唔該，有落！|Stopping here, please! (minibus)|m4 goi1, jau5 lok6
+去尖沙咀，唔該。|To Tsim Sha Tsui, please.|heoi3 zim1 saa1 zeoi2, m4 goi1
+前面停得喇。|You can stop just ahead.|cin4 min6 ting4 dak1 laa3
+仲有幾個站？|How many more stops?|zung6 jau5 gei2 go3 zaam6
+我蕩失路。|I am lost.|ngo5 dong6 sat1 lou6
+行幾耐？|How long is the walk?|haang4 gei2 noi6
+好近啫。|It is very close.|hou2 kan5 ze1
+過馬路。|Cross the road.|gwo3 maa5 lou6
+茶餐廳|Hong Kong café|caa4 caan1 teng1
+幾多位？|How many people?|gei2 do1 wai2
+兩位，唔該。|Table for two, please.|loeng5 wai2, m4 goi1
+可唔可以搭枱？|Can I share the table?|ho2 m4 ho2 ji5 daap3 toi2
+唔該，落單。|I would like to order.|m4 goi1, lok6 daan1
+凍檸茶少甜。|Iced lemon tea, less sweet.|dung3 ning2 caa4 siu2 tim4
+熱奶茶走甜。|Hot milk tea, no sugar.|jit6 naai5 caa4 zau2 tim4
+菠蘿油|pineapple bun with butter|bo1 lo4 jau4
+叉燒飯|barbecue pork rice|caa1 siu1 faan6
+點心|dim sum|dim2 sam1
+唔要辣。|Not spicy.|m4 jiu3 laat6
+打包|takeaway|daa2 baau1
+喺度食。|Eating in.|hai2 dou6 sik6
+唔該埋單。|The bill, please.|m4 goi1 maai4 daan1
+可唔可以碌卡？|Can I pay by card?|ho2 m4 ho2 ji5 luk1 kaat1
+街市|wet market|gaai1 si5
+呢個點賣？|How is this sold?|ni1 go3 dim2 maai6
+平啲得唔得？|Can it be cheaper?|peng4 di1 dak1 m4 dak1
+我睇下先。|I am just looking.|ngo5 tai2 haa5 sin1
+有冇細碼？|Do you have a small size?|jau5 mou5 sai3 maa5
+可唔可以試？|Can I try it?|ho2 m4 ho2 ji5 si3
+唔使袋。|No bag needed.|m4 sai2 doi2
+便利店|convenience shop|bin6 lei6 dim3
+超市|supermarket|ciu1 si5
+藥房|pharmacy|joek6 fong4
+銀行|bank|ngan4 hong4
+我想開戶口。|I want to open an account.|ngo5 soeng2 hoi1 wu6 hau2
+郵局|post office|jau4 guk2
+租屋|renting a home|zou1 uk1
+月租幾多？|What is the monthly rent?|jyut6 zou1 gei2 do1
+冷氣壞咗。|The air conditioner is broken.|laang5 hei3 waai6 zo2
+幾時可以整？|When can it be fixed?|gei2 si4 ho2 ji5 zing2
+我住喺九龍。|I live in Kowloon.|ngo5 zyu6 hai2 gau2 lung4
+管理員|building caretaker|gun2 lei5 jyun4
+有我嘅包裹嗎？|Is there a parcel for me?|jau5 ngo5 ge3 baau1 gwo2 maa3
+我頭痛。|I have a headache.|ngo5 tau4 tung3
+我發燒。|I have a fever.|ngo5 faat3 siu1
+我對花生敏感。|I am allergic to peanuts.|ngo5 deoi3 faa1 sang1 man5 gam2
+救命！|Help!|gau3 meng6
+報警啦！|Call the police!|bou3 ging2 laa1
+我唔見咗銀包。|I lost my wallet.|ngo5 m4 gin3 zo2 ngan4 baau1
+打風喇。|A typhoon is here.|daa2 fung1 laa3
+唔該，熱水。|Some hot water, please.|m4 goi1, jit6 seoi2
+呢度有冇人坐？|Is this seat taken?|ni1 dou6 jau5 mou5 jan4 co5
+車費幾多？|How much is the fare?|ce1 fai3 gei2 do1
+呢架車去唔去旺角？|Does this go to Mong Kok?|ni1 gaa3 ce1 heoi3 m4 heoi3 wong6 gok3
+渡輪|ferry|dou6 leon4
+電車|tram|din6 ce1
+食咗飯未呀？|Have you eaten? (a friendly hello)|sik6 zo2 faan6 mei6 aa3
+食咗喇。|I have eaten.|sik6 zo2 laa3
+未呀。|Not yet.|mei6 aa3
+最近點呀？|How have you been?|zeoi3 gan6 dim2 aa3
+幾好呀。|Pretty good.|gei2 hou2 aa3
+你係邊度人？|Where are you from?|nei5 hai6 bin1 dou6 jan4
+我喺英國嚟。|I come from Britain.|ngo5 hai2 jing1 gwok3 lai4
+我啱啱搬嚟香港。|I just moved to Hong Kong.|ngo5 aam1 aam1 bun1 lai4 hoeng1 gong2
+我學緊廣東話。|I am learning Cantonese.|ngo5 hok6 gan2 gwong2 dung1 waa2
+我識講少少。|I can speak a little.|ngo5 sik1 gong2 siu2 siu2
+可唔可以講多次？|Can you say it again?|ho2 m4 ho2 ji5 gong2 do1 ci3
+呢個廣東話點講？|How do you say this in Cantonese?|ni1 go3 gwong2 dung1 waa2 dim2 gong2
+你做咩工㗎？|What work do you do?|nei5 zou6 me1 gung1 gaa3
+我喺寫字樓返工。|I work in an office.|ngo5 hai2 se2 zi6 lau4 faan1 gung1
+收工未？|Finished work yet?|sau1 gung1 mei6
+我遲少少到。|I will be a bit late.|ngo5 ci4 siu2 siu2 dou3
+唔好意思。|Excuse me, or sorry.|m4 hou2 ji3 si1
+辛苦晒。|Thanks for your hard work.|san1 fu2 saai3
+放假有咩做？|Any plans for your day off?|fong3 gaa3 jau5 me1 zou6
+我哋去飲茶啦！|Let us go for dim sum!|ngo5 dei6 heoi3 jam2 caa4 laa1
+好呀！|Sure!|hou2 aa3
+下次先啦。|Maybe next time.|haa6 ci3 sin1 laa1
+我請你。|My treat.|ngo5 ceng2 nei5
+AA制啦。|Let us split the bill.|ei1 ei1 zai3 laa1
+你鍾意做咩？|What do you like doing?|nei5 zung1 ji3 zou6 me1
+我鍾意行山。|I like hiking.|ngo5 zung1 ji3 haang4 saan1
+睇戲|watch a film|tai2 hei3
+好正呀！|That is great!|hou2 zeng3 aa3
+真係㗎？|Really?|zan1 hai6 gaa3
+冇所謂。|I do not mind.|mou5 so2 wai6
+梗係啦。|Of course.|gang2 hai6 laa1
+唔緊要。|It does not matter.|m4 gan2 jiu3
+加油！|Keep going!|gaa1 jau2
+你叫咩名呀？|What is your name?|nei5 giu3 me1 meng2 aa3
+我叫…|My name is…|ngo5 giu3
+好開心識到你。|Nice to meet you.|hou2 hoi1 sam1 sik1 dou2 nei5
+你住邊度呀？|Where do you live?|nei5 zyu6 bin1 dou6 aa3
+你覺得點呀？|What do you think?|nei5 gok3 dak1 dim2 aa3
+我覺得幾好。|I think it is quite good.|ngo5 gok3 dak1 gei2 hou2
+點解呀？|Why?|dim2 gaai2 aa3
+因為我好忙。|Because I am busy.|jan1 wai6 ngo5 hou2 mong4
+我都係。|Me too.|ngo5 dou1 hai6
+等陣見。|See you soon.|dang2 zan6 gin3
+你講得好快。|You speak very fast.|nei5 gong2 dak1 hou2 faai3
+我聽得明少少。|I understand a little.|ngo5 teng1 dak1 ming4 siu2 siu2
+週末快樂。|Have a good weekend.|zau1 mut6 faai3 lok6
+幫我影張相，得唔得？|Could you take a photo for me?|bong1 ngo5 jing2 zoeng1 soeng2, dak1 m4 dak1
+有咩好介紹？|What do you recommend?|jau5 me1 hou2 gaai3 siu6
+好耐冇見！|Long time no see!|hou2 noi6 mou5 gin3
+小心啲。|Be careful.|siu2 sam1 di1
+早啲休息。|Get some rest.|zou2 di1 jau1 sik1
+恭喜發財！|Happy and prosperous New Year!|gung1 hei2 faat3 coi4
+得閒飲茶。|Let us catch up some time.|dak1 haan4 jam2 caa4
+保重。|Take care.|bou2 zung6`.split('\n').map(l=>l.split('|'));
+const app=document.getElementById('app'),D=Math.ceil(A.length/2);
+const M=['Month 1: the basics','Month 2: living in the city','Month 3: talking with locals'];
+const C=['#c2255c','#1971c2','#087f5b'];
+const colour=n=>document.body.style.setProperty('--c',C[n%3]);
+const day=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+let s={streak:0,last:0,days:{},seen:{}};try{const o=JSON.parse(localStorage.getItem('yue90')||'{}');Object.assign(s,o);
+if(!o.days)for(let d=0;d<(o.done||0);d++){s.days[d]=1;s.seen[d*2]=s.seen[d*2+1]=[1,day()]}}catch(e){}
+const save=()=>{try{localStorage.setItem('yue90',JSON.stringify(s))}catch(e){}};
+const month=n=>Math.min(2,Math.floor(n/30)),shuffle=a=>a.sort(()=>Math.random()-.5);
+const next=()=>{for(let d=0;d<D;d++)if(!s.days[d])return d;return -1};
+const due=()=>Object.keys(s.seen).map(Number).filter(k=>s.seen[k][1]<=day()).sort((a,b)=>s.seen[a][0]-s.seen[b][0]).slice(0,10);
+function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-HK';const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='zh-HK');if(v)u.voice=v;u.rate=.8;speechSynthesis.speak(u)}
+function el(tag,text,cls,fn){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=fn;app.append(e);return e}
+function page(title){app.innerHTML='';scrollTo(0,0);el('h2',title)}
+function nav(on){const bar=el('nav','');[['🏠 Today',home],['🗺 Course',course],['📖 Words',words]].forEach(([t,go],k)=>bar.append(el('button',t,k===on?'on':'',go)))}
+function home(){const n=next(),r=due();colour(month(Math.max(n,0)));page('Daily Cantonese');
+el('p','🔥 '+(s.last>=day()-1?s.streak:0)+' day streak');el('div',n<0?'🎓':'Day '+(n+1),'big');el('p',n<0?'Course complete':M[month(n)]);
+const p=el('progress','');p.max=D;p.value=Object.keys(s.days).length;
+if(n>=0)el('button','Continue learning','main',()=>lesson(n));
+if(r.length)el('button','Review '+r.length+' words','',()=>session(r,[],null));nav(0)}
+function course(){colour(1);page('Course');el('p','Tap any day to jump ahead or repeat it.');
+for(let d=0;d<D;d++){if(d%30===0)el('h3',M[d/30]);el('button',(s.days[d]?'✓ ':'')+'Day '+(d+1)+': '+A[d*2][1],'word',()=>lesson(d))}nav(1)}
+function words(){colour(2);page('My words');const got=Object.keys(s.seen);if(!got.length)el('p','Words you learn appear here.');
+got.reverse().forEach(k=>{const [zh,en,jp]=A[k];el('button',zh+'  '+jp+' · '+en+' 🔊','word',()=>say(zh))});nav(2)}
+function lesson(n){const ids=[n*2,n*2+1];session([...ids,...due().filter(k=>!ids.includes(k)).slice(0,4)],ids,n)}
+function session(ids,fresh,n){let i=0,q=[],total=0;const missed={};colour(month(n||0));
+function top(v,max){app.innerHTML='';el('button','✕ Close','back',home);const p=el('progress','');p.max=max;p.value=v}
+function learn(){if(i>=fresh.length)return quiz();const [zh,en,jp]=A[fresh[i]];top(i,fresh.length);el('p','New');
+el('div','','card',()=>say(zh)).innerHTML='<div class="big">'+zh+'</div><p>'+jp+'</p><div class="en">'+en+'</div><p>🔊 Tap, then say it aloud</p>';
+el('button','Next','main',()=>{i++;learn()});if(i)el('button','← Back','',()=>{i--;learn()});say(zh)}
+function quiz(){q=shuffle([...ids]);total=q.length;check()}
+function check(){if(!q.length)return finish();const k=q[0],[zh,en,jp]=A[k],type=Math.floor(Math.random()*3),right=type===1?zh:en;top(total-q.length,total);
+el('p',['What does this mean?','How do you say this?','Listen. What does it mean?'][type]);
+el('div',type===0?zh:type===1?en:'🔊','big',()=>say(zh));if(type!==1)say(zh);
+const opts=[right];while(opts.length<3){const o=A[Math.random()*A.length|0][type===1?0:1];if(!opts.includes(o))opts.push(o)}
+const bs=shuffle(opts).map(o=>el('button',o,'',()=>{bs.forEach(b=>b.disabled=true);say(zh);q.shift();const ok=o===right;
+if(ok){if(!missed[k]){const box=Math.min(5,(s.seen[k]?s.seen[k][0]:0)+1);s.seen[k]=[box,day()+[0,1,3,7,14,30][box]]}}else{missed[k]=1;s.seen[k]=[0,day()];q.push(k)}save();
+el('p',(ok?'✓ Correct! ':'✗ ')+zh+' '+jp+' = '+en,ok?'en':'bad');el('button','Continue','main',check)}))}
+function finish(){const t=day();if(s.last!==t){s.streak=s.last===t-1?s.streak+1:1;s.last=t}if(n!==null)s.days[n]=1;save();
+app.innerHTML='';el('div','🎉 Well done!','big');const m=next();if(m>=0)el('button','Keep going: day '+(m+1),'main',()=>lesson(m));el('button','Done for now','',home)}
+learn()}
+home();
+if('serviceWorker' in navigator&&location.hostname.indexOf('claude')<0)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
